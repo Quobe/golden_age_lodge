@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Room {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  name          String
+  description   String
+  pricePerNight Float
+  maxGuests     Int
+  sizeM2        Int
+  images        String[]
+  amenities     String[]
+  featured      Boolean  @default(false)
+  createdAt     DateTime @default(now())
+}
+
+model BookingInquiry {
+  id              String   @id @default(cuid())
+  name            String
+  email           String
+  phone           String?
+  checkIn         DateTime
+  checkOut        DateTime
+  guests          Int
+  roomPreference  String?
+  specialRequests String?
+  status          String   @default("pending")
+  createdAt       DateTime @default(now())
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
